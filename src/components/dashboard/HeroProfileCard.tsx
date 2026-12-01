@@ -41,17 +41,6 @@ export const HeroProfileCard = () => {
 
   return (
     <section id="home" className="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-24 pb-6 flex flex-col gap-6">
-      {/* Live Availability Radar Beacon */}
-      <div className="flex items-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-[11px] font-mono text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.12)]">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span className="tracking-wide">Available for High-Leverage Roles &amp; Web3 Contracts</span>
-        </div>
-      </div>
-
       {/* Profile Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
         {/* Avatar Container */}

@@ -14,12 +14,7 @@ export function StarsBackground() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let animationFrameId: number;
-    let starColor = "255, 255, 255";
-    const updateStarColor = () => {
-      starColor = document.documentElement.classList.contains("light")
-        ? "24, 35, 44"
-        : "255, 255, 255";
-    };
+    const starColor = "255, 255, 255";
     let stars: { x: number; y: number; radius: number; opacity: number; fadeDir: number; speed: number }[] = [];
 
     let lastWidth = 0;
@@ -89,15 +84,11 @@ export function StarsBackground() {
     };
 
     window.addEventListener("resize", handleResize);
-    const themeObserver = new MutationObserver(updateStarColor);
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    updateStarColor();
     resizeCanvas();
     render();
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      themeObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
