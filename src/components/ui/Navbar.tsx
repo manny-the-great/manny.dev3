@@ -1,19 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Star, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 
 const navLinks = [
-  { href: "#home", label: "Home", id: "home" },
-  { href: "#skills", label: "Skills", id: "skills" },
+  { href: "#projects", label: "Work", id: "projects" },
   { href: "#experience", label: "Experience", id: "experience" },
-  { href: "#projects", label: "Projects", id: "projects" },
-  { href: "/Emmanuel-Johnson-CV.pdf", label: "Resume", isExternal: true },
+  { href: "#skills", label: "About", id: "skills" },
 ];
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
-  const [starred, setStarred] = useState(false);
   const [isMac, setIsMac] = useState(true);
 
   useEffect(() => {
@@ -49,7 +46,7 @@ export function Navbar() {
       const el = document.getElementById(id);
       if (el) {
         if ((window as any).lenis) {
-          (window as any).lenis.scrollTo(el);
+          (window as any).lenis.scrollTo(el, { offset: -84 });
         } else {
           el.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -57,71 +54,54 @@ export function Navbar() {
     }
   };
 
+  const navigateTo = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    handleNavClick(href);
+  };
+
   const openCommandPalette = () => {
     window.dispatchEvent(new CustomEvent("open-command-palette"));
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[600] bg-[#050505]/85 backdrop-blur-md border-b border-zinc-800/40">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        {/* Navigation Links */}
-        <nav className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium">
+    <header className="site-header fixed inset-x-0 top-0 z-[600]">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href="#home" onClick={navigateTo("#home")} className="shrink-0 text-sm font-semibold tracking-tight text-white">
+          Manny<span className="text-emerald-400">.</span>
+        </a>
+
+        <nav aria-label="Main navigation" className="flex items-center gap-3 text-[11px] font-medium sm:gap-6 sm:text-xs">
           {navLinks.map((link) =>
-            link.isExternal ? (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-white transition-colors"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <button
-                key={link.label}
-                onClick={() => handleNavClick(link.href)}
-                className={`transition-colors cursor-pointer ${
-                  activeSection === link.id
-                    ? "text-white font-semibold"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                {link.label}
-              </button>
-            )
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={navigateTo(link.href)}
+              className={`transition-colors ${link.id === "experience" ? "nav-experience" : ""} ${
+                activeSection === link.id
+                  ? "text-white"
+                  : "text-zinc-500 hover:text-zinc-200"
+              }`}
+            >
+              {link.label}
+            </a>
           )}
         </nav>
 
-        {/* Right Action Controls: ⌘K Search Pill + Star Button */}
-        <div className="flex items-center gap-2.5">
-          {/* Command Palette Trigger Button */}
+        <div className="flex shrink-0 items-center gap-2">
           <button
             onClick={openCommandPalette}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#121216] border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white text-xs font-mono transition-all cursor-pointer shadow-sm group"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-white sm:w-auto sm:gap-2 sm:px-3"
             title="Open Command Palette (⌘K / Ctrl+K)"
+            aria-label={`Open quick actions (${isMac ? "Command" : "Control"}+K)`}
           >
-            <Search size={12} className="text-zinc-500 group-hover:text-zinc-300" />
-            <span className="hidden sm:inline text-zinc-400 group-hover:text-zinc-200">
-              Quick Actions
-            </span>
-            <kbd className="px-1.5 py-0.5 rounded bg-zinc-850 text-[10px] text-zinc-400 font-sans border border-zinc-750">
+            <Search size={15} />
+            <kbd className="hidden rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline">
               {isMac ? "⌘K" : "Ctrl+K"}
             </kbd>
           </button>
-
-          {/* Star Portfolio Button */}
-          <button
-            onClick={() => setStarred(!starred)}
-            aria-label="Star Portfolio"
-            className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-all duration-300 cursor-pointer ${
-              starred
-                ? "bg-amber-500/20 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.4)]"
-                : "bg-[#121216] border-zinc-800 text-amber-400 hover:border-amber-500/50 hover:bg-[#1a1a22]"
-            }`}
-          >
-            <Star size={14} className={starred ? "fill-amber-400" : "fill-amber-400/80"} />
-          </button>
+          <a href="#contact" onClick={navigateTo("#contact")} className="inline-flex h-8 items-center gap-1 rounded-full bg-white px-3 text-[11px] font-semibold text-black transition-colors hover:bg-emerald-300 sm:px-4 sm:text-xs">
+            Let&apos;s talk <ArrowUpRight size={12} />
+          </a>
         </div>
       </div>
     </header>

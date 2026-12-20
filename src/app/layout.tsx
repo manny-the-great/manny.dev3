@@ -5,8 +5,6 @@ import { Navbar } from "@/components/ui/Navbar";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { StarsBackground } from "@/components/ui/StarsBackground";
 import { MotionConfig } from "framer-motion";
 
 const bricolage = Bricolage_Grotesque({
@@ -63,8 +61,6 @@ export default function RootLayout({
       >
         <MotionConfig reducedMotion="user">
           <SmoothScrollProvider>
-            <CustomCursor />
-            <StarsBackground />
             <Navbar />
             <CommandPalette />
             <BackToTop />

@@ -1,21 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
-  MapPin,
-  Clock,
-  CheckCircle2,
-  Mail,
-  Linkedin,
-  Github,
-  Instagram,
-  FileText,
-  Download,
-  QrCode,
+  ArrowDownRight,
   ArrowUpRight,
-  Sparkles,
+  Clock,
+  Download,
+  MapPin,
 } from "lucide-react";
 
 export const HeroProfileCard = () => {
@@ -30,7 +22,9 @@ export const HeroProfileCard = () => {
         second: "2-digit",
         hour12: true,
       };
-      const formatted = new Intl.DateTimeFormat("en-US", options).format(new Date());
+      const formatted = new Intl.DateTimeFormat("en-US", options).format(
+        new Date()
+      );
       setLagosTime(formatted);
     };
 
@@ -39,190 +33,101 @@ export const HeroProfileCard = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const scrollToProjects = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const projects = document.getElementById("projects");
+    if (!projects) return;
+
+    if ((window as any).lenis) {
+      (window as any).lenis.scrollTo(projects, { offset: -84 });
+    } else {
+      projects.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
-    <section id="home" className="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-24 pb-6 flex flex-col gap-6">
-      {/* Profile Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
-        {/* Avatar Container */}
-        <div className="relative group shrink-0">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-zinc-800 bg-[#121216] shadow-2xl relative group-hover:border-zinc-700 transition-colors">
-            <Image
-              src="/pfp-main.jpg"
-              alt="Emmanuel Johnson"
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              priority
-            />
-            {/* Top-right corner badge */}
-            <div className="absolute top-1.5 right-1.5 p-1 rounded-md bg-black/60 backdrop-blur-sm border border-white/10 text-zinc-400">
-              <QrCode size={12} />
-            </div>
-          </div>
-        </div>
-
-        {/* Identity Details */}
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-1.5">
-              Emmanuel Johnson
-            </h1>
-          </div>
-
-          <span className="text-sm font-mono text-zinc-400">@manny-the-great</span>
-
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-zinc-300">
-            <span className="font-medium text-white">Blockchain &amp; Full Stack Software Engineer</span>
-            <span className="text-zinc-600">•</span>
-            <span>Software Developer at <strong className="text-white font-medium">DFW-LLC</strong></span>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-zinc-400 pt-0.5 font-mono">
-            <span className="flex items-center gap-1">
-              <MapPin size={13} className="text-zinc-500" />
-              Lagos, Nigeria
-            </span>
-            <span className="text-zinc-600">•</span>
-            <span className="flex items-center gap-1 text-zinc-300">
-              <Clock size={13} className="text-zinc-500" />
-              {lagosTime || "05:25:40 pm"}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Core Architectural Pillars / Quick Highlights */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-        <div className="p-2.5 rounded-xl border border-zinc-800/80 bg-[#0c0c10]/40 flex flex-col gap-0.5">
-          <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">FOCUS</span>
-          <span className="text-xs font-semibold text-zinc-200"> EVM Architecture</span>
-        </div>
-        <div className="p-2.5 rounded-xl border border-zinc-800/80 bg-[#0c0c10]/40 flex flex-col gap-0.5">
-          <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">BACKEND</span>
-          <span className="text-xs font-semibold text-zinc-200"> Scalable APIs</span>
-        </div>
-        <div className="p-2.5 rounded-xl border border-zinc-800/80 bg-[#0c0c10]/40 flex flex-col gap-0.5">
-          <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">FRONTEND</span>
-          <span className="text-xs font-semibold text-zinc-200"> Modern Reactive UI</span>
-        </div>
-        <div className="p-2.5 rounded-xl border border-zinc-800/80 bg-[#0c0c10]/40 flex flex-col gap-0.5">
-          <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">MISSION</span>
-          <span className="text-xs font-semibold text-zinc-200"> Always Shipping</span>
-        </div>
-      </div>
-
-      {/* Bio Statement */}
-      <div className="p-4 rounded-xl border border-dashed border-zinc-800/90 bg-[#0c0c10]/30 text-xs sm:text-sm text-zinc-300 leading-relaxed flex flex-col gap-2">
-        <p>
-          Specializing in <strong className="text-white font-semibold">decentralized protocols</strong>, smart contract engineering, and high-concurrency full-stack systems.
+    <section id="home" className="hero-section section-shell">
+      <div className="hero-copy">
+        <p className="eyebrow">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          SOFTWARE ENGINEER <span className="text-zinc-700">/</span> LAGOS,
+          NIGERIA
         </p>
-        <p className="text-zinc-400">
-          Software Developer at <strong className="text-white font-medium">DFW-LLC</strong>, turning complex infrastructure into scalable, resilient software with clean code and minimal bloat.
+
+        <h1 className="hero-heading max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] text-white sm:text-6xl lg:text-7xl">
+          Emmanuel
+          <br />
+          <span className="text-zinc-500">Johnson.</span>
+        </h1>
+
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-zinc-300 sm:text-xl">
+          I build thoughtful web products and resilient blockchain
+          infrastructure.
         </p>
+        <p className="mt-3 max-w-lg text-sm leading-7 text-zinc-500">
+          Software developer at <span className="text-zinc-300">DFW-LLC</span>,
+          working across smart contracts, backend systems, and polished user
+          experiences.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            className="button-primary"
+            onClick={scrollToProjects}
+          >
+            Explore my work <ArrowDownRight size={15} />
+          </a>
+          <a
+            href="/Emmanuel-Johnson-CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            download="Emmanuel-Johnson-CV.pdf"
+            className="button-secondary"
+          >
+            Resume <Download size={14} />
+          </a>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.08] pt-5 text-xs text-zinc-500">
+          <span className="inline-flex items-center gap-2">
+            <MapPin size={13} className="text-emerald-400/80" />
+            Lagos, Nigeria
+          </span>
+          <span className="inline-flex items-center gap-2 font-mono">
+            <Clock size={13} className="text-zinc-600" />
+            {lagosTime || "Lagos time"}
+          </span>
+          <a
+            href="mailto:emmanuel.johnson.ox@gmail.com"
+            className="inline-flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-emerald-300"
+          >
+            Say hello <ArrowUpRight size={12} />
+          </a>
+        </div>
       </div>
 
-      {/* Social Banner Cards */}
-      <div className="flex flex-col gap-3">
-        {/* Twitter/X Card */}
-        <div className="p-3.5 sm:p-4 rounded-xl border border-dashed border-zinc-800 bg-[#0c0c10]/40 hover:border-zinc-700/80 transition-colors flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-lg bg-[#141418] border border-zinc-800 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </div>
-            <div className="flex flex-col min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="text-xs sm:text-sm font-bold text-white truncate">Emmanuel Johnson</span>
-                <CheckCircle2 size={14} className="text-[#1D9BF0] fill-[#1D9BF0] text-black shrink-0" />
-              </div>
-              <span className="text-xs text-zinc-400 font-mono truncate">@manny_the_great</span>
-            </div>
+      <div className="hero-portrait">
+        <div className="hero-portrait-glow" />
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111113]">
+          <Image
+            src="/pfp-main.jpg"
+            alt="Portrait of Emmanuel Johnson"
+            fill
+            priority
+            sizes="(max-width: 1024px) 70vw, 380px"
+            className="object-cover object-center transition-transform duration-700 hover:scale-[1.025]"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-16">
+            <p className="text-xs font-medium text-white">Manny The Great</p>
+            <p className="mt-1 font-mono text-[10px] tracking-wide text-white/55">
+              BLOCKCHAIN · AI ENGINEER · FULL-STACK
+            </p>
           </div>
-
-          <a
-            href="https://x.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-1.5 rounded-lg border border-dashed border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 text-xs font-semibold transition-all shrink-0 bg-[#121216]/50 flex items-center gap-1"
-          >
-            <span>Follow</span>
-            <ArrowUpRight size={12} className="text-zinc-400" />
-          </a>
         </div>
-      </div>
-
-      {/* Action Bar / Social Icons Row */}
-      <div className="flex flex-wrap items-center gap-3 pt-1">
-        {/* Email Me Button */}
-        <a
-          href="mailto:emmanuel.johnson.ox@gmail.com"
-          className="px-4 py-2 rounded-lg bg-white text-black font-semibold text-xs flex items-center gap-2 hover:bg-zinc-200 transition-all shadow-md active:scale-95"
-        >
-          <Mail size={14} className="text-black" />
-          <span>Email Me</span>
-        </a>
-
-        {/* Resume Button */}
-        <a
-          href="/Emmanuel-Johnson-CV.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          download="Emmanuel-Johnson-CV.pdf"
-          className="px-4 py-2 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-700 text-zinc-200 text-xs font-medium flex items-center gap-2 transition-colors shadow-sm"
-        >
-          <Download size={14} className="text-zinc-400" />
-          <span>Download CV</span>
-        </a>
-
-        {/* Divider */}
-        <div className="w-[1px] h-5 bg-zinc-800 hidden sm:block" />
-
-        {/* Social Icons */}
-        <div className="flex items-center gap-2">
-          <a
-            href="https://www.linkedin.com/in/emmanuel-johnson-623a69266/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-8 h-8 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
-            aria-label="LinkedIn"
-            title="LinkedIn"
-          >
-            <Linkedin size={14} />
-          </a>
-
-          <a
-            href="https://github.com/manny-the-great"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-8 h-8 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
-            aria-label="GitHub"
-            title="GitHub"
-          >
-            <Github size={14} />
-          </a>
-
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-8 h-8 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
-            aria-label="Instagram"
-            title="Instagram"
-          >
-            <Instagram size={14} />
-          </a>
-
-          <a
-            href="https://medium.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-8 h-8 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
-            aria-label="Articles"
-            title="Medium Articles"
-          >
-            <FileText size={14} />
-          </a>
-        </div>
+        <span className="hero-portrait-index" aria-hidden="true">
+          01 / 06
+        </span>
       </div>
     </section>
   );

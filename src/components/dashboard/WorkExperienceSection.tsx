@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, ChevronDown, ChevronUp, Briefcase } from "lucide-react";
+import { ChevronDown, Briefcase } from "lucide-react";
 
 interface ExperienceItem {
   id: string;
@@ -65,148 +65,107 @@ export const WorkExperienceSection = () => {
   };
 
   return (
-    <section id="experience" className="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-6 flex flex-col gap-4">
-      {/* Corner Bracket Title */}
-      <div className="flex items-center text-xs font-mono text-zinc-400 font-semibold tracking-wider">
-        <span>⌜ Work Experience ⌝</span>
+    <section id="experience" className="section-shell section-block">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">THE PATH SO FAR</p>
+          <h2 className="section-title">Experience</h2>
+        </div>
       </div>
 
-      {/* Dashed Timeline Card */}
-      <div className="rounded-xl border border-dashed border-zinc-800 bg-[#0c0c10]/40 p-4 sm:p-5 relative">
-        <div className="flex flex-col gap-6 relative">
-          {experiences.map((exp, index) => {
+      <div className="relative ml-1 border-l border-white/[0.12] pl-5 sm:ml-2 sm:pl-8">
+        <div className="flex flex-col gap-9">
+          {experiences.map((exp) => {
             const isExpanded = expandedId === exp.id;
-            const isLast = index === experiences.length - 1;
 
             return (
-              <div key={exp.id} className="relative flex gap-4">
-                {/* Timeline vertical dashed line & Status Dot */}
-                <div className="flex flex-col items-center shrink-0 w-4 relative">
-                  {/* Status Indicator Dot */}
-                  <div className="mt-4 z-10 flex items-center justify-center">
-                    {exp.status === "Active" ? (
-                      <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                      </span>
-                    ) : (
-                      <span className="inline-flex rounded-full h-2.5 w-2.5 bg-rose-500/80"></span>
-                    )}
-                  </div>
-
-                  {/* Vertical Line */}
-                  {!isLast && (
-                    <div className="w-[1px] h-full border-l border-dashed border-zinc-800 absolute top-7 bottom-0 left-[7px]" />
-                  )}
-                </div>
-
-                {/* Experience Content Box */}
-                <div className="flex-1 flex flex-col gap-2 min-w-0">
-                  {/* Header Row */}
-                  <div
-                    onClick={() => toggleExpand(exp.id)}
-                    className="flex items-center justify-between gap-3 cursor-pointer group select-none"
-                  >
-                    {/* Left: Logo & Company Name + Badge + Role */}
-                    <div className="flex items-center gap-3 min-w-0">
-                      {/* Company Logo / Avatar */}
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#141418] border border-zinc-800 flex items-center justify-center shrink-0 overflow-hidden relative p-1">
-                        {exp.logoUrl ? (
-                          <Image
-                            src={exp.logoUrl}
-                            alt={exp.company}
-                            width={32}
-                            height={32}
-                            className="object-contain"
-                          />
-                        ) : (
-                          <div className="w-full h-full rounded bg-zinc-900 flex items-center justify-center font-bold text-xs text-zinc-300">
-                            {exp.logoFallback || <Briefcase size={16} className="text-zinc-400" />}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="flex flex-col min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs sm:text-sm font-bold text-white group-hover:text-zinc-200 transition-colors flex items-center gap-1 truncate">
-                            {exp.company}
-                            <ExternalLink size={11} className="text-zinc-500 group-hover:text-zinc-300" />
-                          </span>
-
-                          {/* Status Pill Badge */}
-                          {exp.status === "Active" ? (
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                              Active
-                            </span>
-                          ) : (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-950/40 border border-rose-500/30 text-rose-300 text-[10px] font-semibold flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                              Done
-                            </span>
-                          )}
-                        </div>
-
-                        <span className="text-xs text-zinc-400 font-medium truncate">
-                          {exp.role}
+              <article key={exp.id} className="relative">
+                <span
+                  className={`absolute -left-[1.65rem] top-2 h-2 w-2 rounded-full ring-[5px] ring-[#050505] sm:-left-[2.4rem] ${
+                    exp.status === "Active" ? "bg-emerald-400" : "bg-zinc-600"
+                  }`}
+                  aria-hidden="true"
+                />
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  aria-controls={`${exp.id}-details`}
+                  onClick={() => toggleExpand(exp.id)}
+                  className="flex w-full items-center justify-between gap-4 text-left"
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.1] bg-[#111113] p-1">
+                      {exp.logoUrl ? (
+                        <Image
+                          src={exp.logoUrl}
+                          alt={`${exp.company} logo`}
+                          width={32}
+                          height={32}
+                          className="object-contain"
+                        />
+                      ) : (
+                        <span className="font-semibold text-xs text-zinc-300">
+                          {exp.logoFallback || <Briefcase size={15} />}
                         </span>
-                      </div>
-                    </div>
-
-                    {/* Right: Date & Accordion Chevron */}
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[11px] sm:text-xs text-zinc-400 font-mono hidden sm:inline">
-                        {exp.period}
+                      )}
+                    </span>
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="text-sm font-semibold text-white">{exp.company}</span>
+                        <span className={`font-mono text-[9px] tracking-wide ${
+                          exp.status === "Active" ? "text-emerald-400" : "text-zinc-500"
+                        }`}>
+                          {exp.status === "Active" ? "CURRENT" : "PAST"}
+                        </span>
                       </span>
-                      <div className="p-1 text-zinc-500 group-hover:text-zinc-300 transition-colors">
-                        {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Mobile Date when hidden in right column */}
-                  <span className="text-[10px] text-zinc-500 font-mono sm:hidden">
-                    {exp.period}
+                      <span className="text-xs text-zinc-400">{exp.role}</span>
+                    </span>
                   </span>
 
-                  {/* Expandable Accordion Body */}
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden pt-2"
-                      >
-                        <div className="p-3.5 rounded-lg bg-[#121216]/60 border border-zinc-800/80 flex flex-col gap-3 text-xs text-zinc-300 leading-relaxed">
-                          <p className="text-zinc-300 font-medium">{exp.summary}</p>
+                  <span className="flex shrink-0 items-center gap-3 text-right">
+                    <span className="hidden font-mono text-[10px] text-zinc-500 sm:block">
+                      {exp.period}
+                    </span>
+                    <ChevronDown
+                      size={15}
+                      className={`text-zinc-500 transition-transform ${isExpanded ? "rotate-180" : ""}`}
+                    />
+                  </span>
+                </button>
 
-                          <ul className="flex flex-col gap-1.5 pl-3 list-disc text-zinc-400">
-                            {exp.details.map((detail, dIdx) => (
-                              <li key={dIdx} className="leading-normal">
-                                {detail}
-                              </li>
-                            ))}
-                          </ul>
+                <span className="mt-2 block font-mono text-[10px] text-zinc-500 sm:hidden">
+                  {exp.period}
+                </span>
 
-                          {/* Technologies Used */}
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {exp.technologies.map((tech) => (
-                              <span
-                                key={tech}
-                                className="px-2 py-0.5 rounded bg-[#18181f] border border-zinc-800 text-[10px] font-mono text-zinc-300"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </div>
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      id={`${exp.id}-details`}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="max-w-3xl pt-4">
+                        <p className="text-sm leading-6 text-zinc-300">{exp.summary}</p>
+                        <ul className="mt-3 flex flex-col gap-2 text-xs leading-5 text-zinc-500">
+                          {exp.details.map((detail) => (
+                            <li key={detail} className="flex gap-2.5">
+                              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-emerald-400/70" />
+                              {detail}
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="mt-4 border-t border-white/[0.08] pt-3 text-[11px] leading-5 text-zinc-500">
+                          <span className="mr-2 font-mono text-[9px] tracking-wide text-zinc-600">TOOLING</span>
+                          {exp.technologies.join("  ·  ")}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </article>
             );
           })}
         </div>

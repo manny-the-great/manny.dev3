@@ -1,22 +1,17 @@
-# Manny D' Great - Developer Dashboard Portfolio
+# Manny D' Great — Developer Portfolio
 
-A premium, GitHub-style developer portfolio dashboard built with Next.js 15, TypeScript, TailwindCSS, and Framer Motion.
+A focused, editorial-style portfolio for Emmanuel Johnson, built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion.
 
 ## Features
-- **Dark UI**: A focused dark interface with a contribution heatmap.
-- **Glassmorphism UI**: Premium visual effects with backdrop blurs and subtle glows.
-- **Motion Design**: Scroll-triggered reveals and smooth scrolling with reduced-motion support.
-- **Live Data**: Integated with GitHub REST API for profile, repositories, and activity timeline.
-- **Interactive Components**: 
-  - Dynamic Contribution Graph
-  - Animated Skill Matrix
-  - Terminal-style Contact Section
-  - Hover-elevated Project Cards
-- **Responsive Design**: Optimized for both desktop and mobile views.
+- Minimal dark theme with restrained emerald accents
+- Project-led layout with responsive previews and architecture details
+- Compact skills, experience timeline, and GitHub contribution activity
+- Smooth scrolling and subtle motion with reduced-motion support
+- Responsive layout for desktop and mobile
 
 ## Tech Stack
 - **Framework**: Next.js 15 (App Router)
-- **Styling**: TailwindCSS
+- **Styling**: Tailwind CSS
 - **Animations**: Framer Motion
 - **Icons**: Lucide React
 - **Language**: TypeScript

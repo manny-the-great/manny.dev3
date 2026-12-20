@@ -11,41 +11,42 @@ const GitHubCalendar = dynamic(
   }
 );
 
-// Monochrome grayscale theme matching the reference image exactly
 const monoTheme = {
   light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
   dark: [
-    "#18181c", // Level 0: Inactive day tile
-    "#3f3f46", // Level 1: Low contributions
-    "#71717a", // Level 2: Medium contributions
-    "#a1a1aa", // Level 3: High contributions
-    "#ffffff", // Level 4: Peak white contributions
+    "#15191a",
+    "#123a2c",
+    "#176342",
+    "#24945b",
+    "#4ade80",
   ],
 };
 
 export const ContributionGraph = () => {
   return (
-    <section id="activity" className="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-6 flex flex-col gap-4">
-      {/* Corner Bracket Title matching site typography */}
-      <div className="flex items-center text-xs font-mono text-zinc-400 font-semibold tracking-wider">
-        <span>⌜ GitHub Activity ⌝</span>
+    <section id="activity" className="section-shell section-block">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">IN THE OPEN</p>
+          <h2 className="section-title">Recent activity</h2>
+        </div>
+        <a
+          href="https://github.com/manny-the-great"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden text-xs text-zinc-500 transition-colors hover:text-emerald-300 sm:inline-flex sm:items-center sm:gap-1"
+        >
+          View GitHub <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      {/* Graph Card Wrapper */}
-      <div className="p-5 sm:p-6 rounded-xl border border-dashed border-zinc-800 bg-[#0c0c10]/40 flex flex-col gap-5 overflow-hidden">
-        {/* Native Heading using Bricolage Grotesque (your design typography) */}
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg sm:text-xl font-bold text-white font-heading tracking-tight">
-            GitHub Activity
-          </h3>
-          <span className="text-xs text-zinc-400 font-mono">
-            @manny-the-great
-          </span>
+      <div className="activity-panel">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <p className="text-sm font-medium text-zinc-200">A year of building</p>
+          <span className="font-mono text-[10px] text-zinc-600">@manny-the-great</span>
         </div>
-
-        {/* Heatmap with horizontal scroll container */}
-        <div className="w-full overflow-x-auto pb-2 scrollbar-none select-none">
-          <div className="min-w-[660px] flex items-center justify-center py-1">
+        <div className="w-full overflow-x-auto pb-2 pt-2 scrollbar-none">
+          <div className="min-w-[660px] py-1">
             <GitHubCalendar
               username="manny-the-great"
               colorScheme="dark"
@@ -67,7 +68,7 @@ export const ContributionGraph = () => {
                 if (activity.count === 0) {
                   return React.cloneElement(block, {
                     style: {
-                      fill: "#18181c",
+                      fill: "#15191a",
                       stroke: "rgba(255, 255, 255, 0.07)",
                       strokeWidth: 0.7,
                       rx: 2.5,
