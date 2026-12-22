@@ -111,7 +111,7 @@ export const HeroProfileCard = () => {
         <div className="hero-portrait-glow" />
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111113]">
           <Image
-            src="/pfp-main.jpg"
+            src="/main-pfp.jpg"
             alt="Portrait of Emmanuel Johnson"
             fill
             priority
